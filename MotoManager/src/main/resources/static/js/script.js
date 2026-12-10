@@ -199,4 +199,37 @@ maintenanceRegisterButton.addEventListener("click", () => {
     maintenanceForm.hidden = !maintenanceForm.hidden;
 });
 
+maintenanceForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const record = {
+        motorcycleId: Number(document.getElementById("motorcycleId").value),
+        maintenanceName: document.getElementById("maintenanceName").value,
+        maintenanceDate: document.getElementById("maintenanceDate").value,
+        mileage: Number(document.getElementById("maintenanceMileage").value),
+        cost: Number(document.getElementById("maintenanceCost").value),
+        memo: document.getElementById("maintenanceMemo").value
+    };
+
+    fetch("/api/maintenance-records", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(record)
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("登録に失敗しました");
+            }
+
+            alert("整備記録を登録しました！");
+            location.reload();
+        })
+        .catch(error => {
+            console.error(error);
+            alert("整備記録の登録に失敗しました");
+        });
+});
+
 
