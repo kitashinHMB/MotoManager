@@ -105,3 +105,14 @@ button {
     margin: 4px 0;
     color: #B8C0CC;
 }
+
+.delete-button {
+    background: #B91C1C;
+    color: #FFFFFF;
+    padding: 8px 16px;
+    margin-top: 12px;
+}
+
+.delete-button:hover {
+    background: #991B1B;
+}

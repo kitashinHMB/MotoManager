@@ -62,6 +62,34 @@ fetch("/api/motorcycles")
                 card.appendChild(detail);
                 card.appendChild(mileage);
 
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "削除";
+                deleteButton.className = "delete-button";
+
+                deleteButton.addEventListener("click", () => {
+                    if (!confirm(`${motorcycle.name}を削除しますか？`)) {
+                        return;
+                    }
+
+                    fetch(`/api/motorcycles/${motorcycle.id}`, {
+                        method: "DELETE"
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error("削除に失敗しました");
+                            }
+
+                            alert("バイクを削除しました！");
+                            location.reload();
+                        })
+                        .catch(error => {
+                            console.error(error);
+                            alert("削除できませんでした。整備記録などを確認してください。");
+                        });
+                });
+
+                card.appendChild(deleteButton);
+
                 motorcycleList.appendChild(card);
             });
         }
