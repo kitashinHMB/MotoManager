@@ -5,6 +5,37 @@ registerButton.addEventListener("click", () => {
     motorcycleForm.hidden = false;
 });
 
+motorcycleForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const motorcycle = {
+        name: document.getElementById("name").value,
+        manufacturer: document.getElementById("manufacturer").value,
+        year: Number(document.getElementById("year").value),
+        mileage: Number(document.getElementById("mileage").value)
+    };
+
+    fetch("/api/motorcycles", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(motorcycle)
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("登録に失敗しました");
+            }
+
+            alert("バイクを登録しました！");
+            location.reload();
+        })
+        .catch(error => {
+            console.error(error);
+            alert("登録に失敗しました");
+        });
+});
+
 fetch("/api/motorcycles")
     .then(response => response.json())
     .then(data => {
@@ -35,4 +66,6 @@ fetch("/api/motorcycles")
             });
         }
     });
+
+
 
