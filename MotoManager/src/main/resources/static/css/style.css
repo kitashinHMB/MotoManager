@@ -87,3 +87,21 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+.motorcycle-card {
+    background: #171B22;
+    border: 1px solid #353B45;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.motorcycle-card h4 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.motorcycle-card p {
+    margin: 4px 0;
+    color: #B8C0CC;
+}

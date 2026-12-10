@@ -23,10 +23,27 @@
 
         <section class="motorcycle-section">
             <h3>MY MOTORCYCLE</h3>
-            <p>まだバイクが登録されていません。</p>
+            <div id="motorcycleList">
+                まだバイクが登録されていません。
+            </div>
             <button id="registerButton">
                 ＋ バイクを登録する
             </button>
+            <form id="motorcycleForm" hidden>
+                <label for="name">バイク名</label>
+                <input type="text" id="name" required>
+
+                <label for="manufacturer">メーカー</label>
+                <input type="text" id="manufacturer" required>
+
+                <label for="year">年式</label>
+                <input type="number" id="year" required>
+
+                <label for="mileage">走行距離</label>
+                <input type="number" id="mileage" min="0" required>
+
+                <button type="submit">登録する</button>
+            </form>
         </section>
 
         <section class="menu">
