@@ -22,9 +22,23 @@ motorcycleForm.addEventListener("submit", event => {
         year: Number(document.getElementById("year").value),
         mileage: Number(document.getElementById("mileage").value)
     };
+    let url;
+    let method;
 
-    fetch("/api/motorcycles", {
-        method: "POST",
+    if (editingId === null) {
+        url = "/api/motorcycles";
+        method = "POST";
+    } else {
+        url = `/api/motorcycles/${editingId}`;
+        method = "PUT";
+    }
+
+    console.log("editingId:", editingId);
+    console.log("URL:", url);
+    console.log("Method:", method);
+
+    fetch(url, {
+        method: method,
         headers: {
             "Content-Type": "application/json"
         },
@@ -32,15 +46,15 @@ motorcycleForm.addEventListener("submit", event => {
     })
         .then(response => {
             if (!response.ok) {
-                throw new Error("登録に失敗しました");
+                throw new Error("保存に失敗しました");
             }
 
-            alert("バイクを登録しました！");
+            alert("バイク情報を保存しました！");
             location.reload();
         })
         .catch(error => {
             console.error(error);
-            alert("登録に失敗しました");
+            alert("保存に失敗しました");
         });
 });
 
@@ -54,6 +68,15 @@ fetch("/api/motorcycles")
             motorcycleList.textContent = "";
 
             data.forEach(motorcycle => {
+
+                const option = document.createElement("option");
+
+                option.value = motorcycle.id;
+                option.textContent = motorcycle.name;
+
+                document.getElementById("motorcycleId")
+                    .appendChild(option);
+
                 const card = document.createElement("div");
                 card.className = "motorcycle-card";
 
@@ -123,5 +146,57 @@ fetch("/api/motorcycles")
         }
     });
 
+fetch("/api/maintenance-records")
+    .then(response => response.json())
+    .then(data => {
+        const maintenanceList =
+            document.getElementById("maintenanceList");
+
+        if (data.length > 0) {
+            maintenanceList.textContent = "";
+
+            data.forEach(record => {
+                const card = document.createElement("div");
+                card.className = "maintenance-card";
+
+                const name = document.createElement("h4");
+                name.textContent = record.maintenanceName;
+
+                const motorcycle = document.createElement("p");
+                motorcycle.textContent = record.motorcycle.name;
+
+                const date = document.createElement("p");
+                date.textContent = `整備日：${record.maintenanceDate}`;
+
+                const mileage = document.createElement("p");
+                mileage.textContent = `走行距離：${record.mileage.toLocaleString()} km`;
+
+                const cost = document.createElement("p");
+                cost.textContent = `費用：¥${(record.cost ?? 0).toLocaleString()}`;
+
+                const memo = document.createElement("p");
+                memo.textContent = record.memo;
+
+                card.appendChild(name);
+                card.appendChild(motorcycle);
+                card.appendChild(date);
+                card.appendChild(mileage);
+                card.appendChild(cost);
+                card.appendChild(memo);
+
+                maintenanceList.appendChild(card);
+            });
+        }
+    });
+
+const maintenanceRegisterButton =
+    document.getElementById("maintenanceRegisterButton");
+
+const maintenanceForm =
+    document.getElementById("maintenanceForm");
+
+maintenanceRegisterButton.addEventListener("click", () => {
+    maintenanceForm.hidden = !maintenanceForm.hidden;
+});
 
 

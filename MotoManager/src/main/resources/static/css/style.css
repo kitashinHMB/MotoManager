@@ -116,3 +116,28 @@ button {
 .delete-button:hover {
     background: #991B1B;
 }
+
+.maintenance-section {
+    background: #252B35;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.maintenance-card {
+    background: #171B22;
+    border: 1px solid #353B45;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.maintenance-card h4 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.maintenance-card p {
+    margin: 4px 0;
+    color: #B8C0CC;
+}

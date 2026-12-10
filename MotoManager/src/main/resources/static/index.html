@@ -49,11 +49,45 @@
         <section class="menu">
             <h3>MENU</h3>
             <div class="menu-list">
-                <div class="menu-item">整備記録</div>
+                <div class="menu-item">整備を記録</div>
                 <div class="menu-item">整備履歴</div>
                 <div class="menu-item">メンテナンス予定</div>
                 <div class="menu-item">走行距離管理</div>
             </div>
+        </section>
+        <section class="maintenance-section">
+            <h3>MAINTENANCE HISTORY</h3>
+
+            <div id="maintenanceList">
+                まだ整備記録が登録されていません。
+            </div>
+            <button id="maintenanceRegisterButton">
+                ＋ 整備記録を登録する
+            </button>
+
+            <form id="maintenanceForm" hidden>
+                <label for="motorcycleId">対象のバイク</label>
+                <select id="motorcycleId" required>
+                    <option value="">バイクを選択してください</option>
+                </select>
+
+                <label for="maintenanceName">整備内容</label>
+                <input type="text" id="maintenanceName" required>
+
+                <label for="maintenanceDate">整備日</label>
+                <input type="date" id="maintenanceDate" required>
+
+                <label for="maintenanceMileage">走行距離</label>
+                <input type="number" id="maintenanceMileage" min="0" required>
+
+                <label for="maintenanceCost">整備費用</label>
+                <input type="number" id="maintenanceCost" min="0">
+
+                <label for="maintenanceMemo">メモ</label>
+                <textarea id="maintenanceMemo"></textarea>
+
+                <button type="submit">登録する</button>
+            </form>
         </section>
     </main>
 
