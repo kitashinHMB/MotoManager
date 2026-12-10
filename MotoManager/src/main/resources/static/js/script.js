@@ -1,7 +1,15 @@
 const registerButton = document.getElementById("registerButton");
 const motorcycleForm = document.getElementById("motorcycleForm");
+let editingId = null;
 
 registerButton.addEventListener("click", () => {
+    editingId = null;
+
+    motorcycleForm.reset();
+
+    motorcycleForm.querySelector('button[type="submit"]')
+        .textContent = "登録する";
+
     motorcycleForm.hidden = false;
 });
 
@@ -87,6 +95,26 @@ fetch("/api/motorcycles")
                             alert("削除できませんでした。整備記録などを確認してください。");
                         });
                 });
+
+                const editButton = document.createElement("button");
+                editButton.textContent = "編集";
+                editButton.className = "edit-button";
+
+                editButton.addEventListener("click", () => {
+                    editingId = motorcycle.id;
+
+                    document.getElementById("name").value = motorcycle.name;
+                    document.getElementById("manufacturer").value = motorcycle.manufacturer;
+                    document.getElementById("year").value = motorcycle.year;
+                    document.getElementById("mileage").value = motorcycle.mileage;
+
+                    motorcycleForm.hidden = false;
+
+                    motorcycleForm.querySelector('button[type="submit"]')
+                        .textContent = "更新する";
+                });
+
+                card.appendChild(editButton);
 
                 card.appendChild(deleteButton);
 
