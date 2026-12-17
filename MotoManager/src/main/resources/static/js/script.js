@@ -1,6 +1,7 @@
 const registerButton = document.getElementById("registerButton");
 const motorcycleForm = document.getElementById("motorcycleForm");
 let editingId = null;
+let maintenanceEditingId = null;
 
 registerButton.addEventListener("click", () => {
     editingId = null;
@@ -184,6 +185,39 @@ fetch("/api/maintenance-records")
                 card.appendChild(cost);
                 card.appendChild(memo);
 
+                const editButton = document.createElement("button");
+                editButton.textContent = "編集";
+                editButton.className = "edit-button";
+
+                editButton.addEventListener("click", () => {
+                    maintenanceEditingId = record.id;
+
+                    document.getElementById("motorcycleId").value =
+                        record.motorcycle.id;
+
+                    document.getElementById("maintenanceName").value =
+                        record.maintenanceName;
+
+                    document.getElementById("maintenanceDate").value =
+                        record.maintenanceDate;
+
+                    document.getElementById("maintenanceMileage").value =
+                        record.mileage;
+
+                    document.getElementById("maintenanceCost").value =
+                        record.cost ?? "";
+
+                    document.getElementById("maintenanceMemo").value =
+                        record.memo ?? "";
+
+                    maintenanceForm.hidden = false;
+
+                    maintenanceForm.querySelector('button[type="submit"]')
+                        .textContent = "更新する";
+                });
+
+                card.appendChild(editButton);
+
                 maintenanceList.appendChild(card);
             });
         }
@@ -196,7 +230,14 @@ const maintenanceForm =
     document.getElementById("maintenanceForm");
 
 maintenanceRegisterButton.addEventListener("click", () => {
-    maintenanceForm.hidden = !maintenanceForm.hidden;
+    maintenanceEditingId = null;
+
+    maintenanceForm.reset();
+
+    maintenanceForm.querySelector('button[type="submit"]')
+        .textContent = "登録する";
+
+    maintenanceForm.hidden = false;
 });
 
 maintenanceForm.addEventListener("submit", event => {
@@ -211,8 +252,19 @@ maintenanceForm.addEventListener("submit", event => {
         memo: document.getElementById("maintenanceMemo").value
     };
 
-    fetch("/api/maintenance-records", {
-        method: "POST",
+    let url;
+    let method;
+
+    if (maintenanceEditingId === null) {
+        url = "/api/maintenance-records";
+        method = "POST";
+    } else {
+        url = `/api/maintenance-records/${maintenanceEditingId}`;
+        method = "PUT";
+    }
+
+    fetch(url, {
+        method: method,
         headers: {
             "Content-Type": "application/json"
         },
@@ -220,15 +272,15 @@ maintenanceForm.addEventListener("submit", event => {
     })
         .then(response => {
             if (!response.ok) {
-                throw new Error("登録に失敗しました");
+                throw new Error("保存に失敗しました");
             }
 
-            alert("整備記録を登録しました！");
+            alert("整備記録を保存しました！");
             location.reload();
         })
         .catch(error => {
             console.error(error);
-            alert("整備記録の登録に失敗しました");
+            alert("整備記録の保存に失敗しました");
         });
 });
 
