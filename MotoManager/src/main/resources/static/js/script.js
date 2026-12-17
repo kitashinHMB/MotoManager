@@ -139,9 +139,7 @@ fetch("/api/motorcycles")
                 });
 
                 card.appendChild(editButton);
-
                 card.appendChild(deleteButton);
-
                 motorcycleList.appendChild(card);
             });
         }
@@ -216,8 +214,35 @@ fetch("/api/maintenance-records")
                         .textContent = "更新する";
                 });
 
-                card.appendChild(editButton);
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "削除";
+                deleteButton.className = "delete-button";
 
+                deleteButton.addEventListener("click", () => {
+                    if (!confirm(`${record.maintenanceName}を削除しますか？`)) {
+                        return;
+                    }
+
+                    fetch(`/api/maintenance-records/${record.id}`, {
+                        method: "DELETE"
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error("削除に失敗しました");
+                            }
+
+                            alert("整備記録を削除しました！");
+                            location.reload();
+                        })
+                        .catch(error => {
+                            console.error(error);
+                            alert("整備記録の削除に失敗しました");
+                        });
+                });
+
+                card.appendChild(deleteButton);
+
+                card.appendChild(editButton);
                 maintenanceList.appendChild(card);
             });
         }
